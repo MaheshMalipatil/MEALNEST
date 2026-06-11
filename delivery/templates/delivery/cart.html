@@ -1,39 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    Hi {{username}} here are you items
-    <!-- show current menu -->
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Item Image</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Price</th>
-            </tr>
-        </thead>
-        <tbody>
-            {%  for item in itemList %}
-                <tr>
-                    <td>
-                        <img src="{{ item.picture }}">
-                    </td>
-                    <td>{{ item.name }}</td>
-                    <td>{{ item.description }}</td>
-                    <td>{{ item.price }}</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-        <h2>Total price : {{total_price}}</h2>
-        
-        <form action="{% url 'checkout' username %}">
-            <input type="submit" value="CHECK OUT" />
-        </form>
-    </table>
-</body>
-</html>
+{% extends 'delivery/base.html' %}
+
+{% block title %}Cart | MealNest{% endblock %}
+
+{% block content %}
+<section class="section-page-intro cart-hero">
+    <div>
+        <span class="eyebrow">Cart ready</span>
+        <h2>Your order is waiting</h2>
+        <p>Check your items, see the total, and complete your order in a clean flow.</p>
+    </div>
+    <div class="cart-total-card">
+        <span>Total</span>
+        <strong>₹{{ total_price }}</strong>
+    </div>
+</section>
+
+{% if itemList %}
+<section class="cart-grid">
+    {% for item in itemList %}
+    <article class="cart-item-card">
+        <img src="{{ item.picture }}" alt="{{ item.name }}">
+        <div class="cart-item-details">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <div class="cart-item-meta">
+                <span>Price</span>
+                <strong>₹{{ item.price }}</strong>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+<section class="card cart-action-card">
+    <div>
+        <p>Ready to enjoy your meal? Checkout now and place your order.</p>
+    </div>
+    <form action="{% url 'checkout' username %}">
+        <button type="submit" class="button-link">Proceed to Checkout</button>
+    </form>
+</section>
+{% else %}
+<section class="card empty-cart-card">
+    <div>
+        <h3>Your cart is empty</h3>
+        <p>Browse restaurants and add dishes to your cart for a tasty order.</p>
+    </div>
+    <a class="button-link button-link-alt" href="/">Browse restaurants</a>
+</section>
+{% endif %}
+{% endblock %}

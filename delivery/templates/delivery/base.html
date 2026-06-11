@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MealNest{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'delivery/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand-shell">
+            <div class="brand">
+                <a href="/">MealNest</a>
+            </div>
+            <p class="brand-subtitle">Simple food ordering in a clean, fast interface.</p>
+        </div>
+        <nav class="site-nav">
+            <a href="/">Home</a>
+            <a href="{% url 'open_signin' %}">Sign In</a>
+            <a class="site-nav-cta" href="{% url 'open_signup' %}">Sign Up</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <div class="content-shell">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        MealNest — simple food ordering for every day.
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

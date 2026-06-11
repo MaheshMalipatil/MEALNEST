@@ -1,14 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>Welcome page</title>
-</head>
-<body>
-    <h3>Welcome to Meal Buddy!</h3>
+{% extends 'delivery/base.html' %}
 
-    <a href="open_signup">SIGN UP</a>
-    <br>
-    <a href="open_signin">SIGN IN</a>
+{% block title %}Welcome | MealNest{% endblock %}
 
-</body>
-</html>
+{% block content %}
+<section class="section-hero">
+    <div class="hero-copy">
+        <h1 class="hero-title">MealNest</h1>
+        <p class="hero-subtitle">Fresh meals. Clear choices. Fast checkout.</p>
+        <div class="hero-badge">Designed for easy ordering</div>
+        <p>Order quickly from local restaurants in one calm, clean flow.</p>
+        <div class="hero-buttons">
+            <a class="button-link" href="{% url 'open_signup' %}">Get started</a>
+            <a class="button-link button-link-alt" href="{% url 'open_signin' %}">Sign in</a>
+        </div>
+    </div>
+    <div class="hero-preview">
+        <div class="hero-overlay">
+            <p>Explore fresh meals and order in seconds.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

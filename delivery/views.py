@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse
 
 from .models import Customer, Restaurant, Item, Cart
@@ -155,10 +155,9 @@ def add_to_cart(request, item_id, username):
     customer = Customer.objects.get(username = username)
 
     cart, created = Cart.objects.get_or_create(customer = customer)
-
     cart.items.add(item)
 
-    return HttpResponse('added to cart')
+    return redirect('show_cart', username=username)
 
 def show_cart(request, username):
     customer = Customer.objects.get(username = username)
@@ -185,8 +184,9 @@ def checkout(request, username):
     client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
 
     # Create Razorpay order
+    amount_paise = int(total_price * 100)
     order_data = {
-        'amount': int(total_price * 100),  # Amount in paisa
+        'amount': amount_paise,
         'currency': 'INR',
         'payment_capture': '1',  # Automatically capture payment
     }
@@ -197,9 +197,9 @@ def checkout(request, username):
         'username': username,
         'cart_items': cart_items,
         'total_price': total_price,
+        'amount_paise': amount_paise,
         'razorpay_key_id': settings.RAZORPAY_KEY_ID,
         'order_id': order['id'],  # Razorpay order ID
-        'amount': total_price,
     })
 
 

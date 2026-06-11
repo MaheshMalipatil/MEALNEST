@@ -1,27 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Restaurant</title>
-</head>
-<body>
-    <form action="{% url 'add_restaurant' %}" method="post">
+{% extends 'delivery/base.html' %}
+
+{% block title %}Add Restaurant | MealNest{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Add a New Restaurant</h2>
+    <p>Enter restaurant details to add a fresh new option to the menu list.</p>
+    <form action="{% url 'add_restaurant' %}" method="post" class="form-grid" style="margin-top: 20px;">
         {% csrf_token %}
-        <label>Restaurant name </label>
-        <input type="text" name="name">
-        <br><br>
-        <label>Picture url </label>
-        <input type="text" name="picture">
-        <br><br>
-        <label>Cuisine </label>
-        <input type="text" name="cuisine">
-        <br><br>
-        <label>Rating</label>
-        <input type="number" name="rating" min="0" max="5" step="0.5">
-        <br><br>
-        <br><br>
+        <label for="name">Restaurant Name</label>
+        <input id="name" type="text" name="name" required>
+
+        <label for="picture">Picture URL</label>
+        <input id="picture" type="text" name="picture" required>
+
+        <label for="cuisine">Cuisine</label>
+        <input id="cuisine" type="text" name="cuisine" required>
+
+        <label for="rating">Rating</label>
+        <input id="rating" type="number" name="rating" min="0" max="5" step="0.5" required>
+
         <button type="submit">Add Restaurant</button>
     </form>
-</body>
-</html>
+</section>
+{% endblock %}
