@@ -27,7 +27,11 @@ SECRET_KEY = 'your-secure-secret-key-here-change-this'
 DEBUG = True
 
 # ALLOWED_HOSTS = ['yourusername.pythonanywhere.com']
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'yourusername.pythonanywhere.com']
+ALLOWED_HOSTS = [
+    "mealnest-1.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 
 # Application definition
